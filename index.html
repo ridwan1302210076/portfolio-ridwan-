@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ridwan Nur Rahman - UI/UX Designer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: #f7fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #484861;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #8d9de7, #544ae7);
+            color: white;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            align-items: center;
+        }
+
+        /* TEXT */
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-text .location {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .hero-text {
+            padding-left: 100px;
+        }
+        
+        .hero-text .intro {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-text .highlight-name {
+            font-size: 2.5rem;        /* nama lebih besar */
+            font-weight: 800;
+            color: #11efff;         /* ungu */
+            margin-left: 6px;
+        }
+
+
+
+        /* PHOTO */
+        .hero-photo {
+             width: 400px;
+             height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-photo img {
+            width: 280px;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.753);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.9rem 2.2rem;
+            background: white;
+            color: #667eea;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 2.4rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            color: #4a5568;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .skill-tag {
+            padding: 0.45rem 1.2rem;
+            background: #edf2f7;
+            border-radius: 20px;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        /* Experience Section */
+        .experience {
+            padding: 5rem 0;
+            background: #f7fafc;
+        }
+
+        .experience-timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .experience-item {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 18px;
+            margin-bottom: 3rem;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .experience-item::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+            border-radius: 18px 0 0 18px;
+        }
+
+        .experience-content {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .experience-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-company {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 1.125rem;
+            margin-top: 0.2rem;
+        }
+
+        .experience-date {
+            color: #718096;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .experience-description ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .experience-description li {
+            display: flex;
+            gap: 0.6rem;
+            margin-bottom: 0.8rem;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .experience-description li::before {
+            content: "✔";
+            color: #667eea;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Experience Image Preview */
+        .experience-preview {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 14px;
+        }
+
+        .experience-preview img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .experience-preview img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .project-image {
+            height: 220px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .project-image img {
+            max-width: 120%;
+            max-height: 100%;
+            object-fit: contain;  /* 👈 fotonya dikecilin, bukan di-crop */
+        }
+
+        .project-content {
+            padding: 1.6rem;
+        }
+
+        .project-category {
+            font-size: 0.85rem;
+            background: #edf2f7;
+            padding: 0.3rem 0.9rem;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #2d3748;
+        }
+
+        .project-description {
+            color: #718096;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .project-link {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .project-link:hover {
+            background: #5568d3;
+        }
+
+        .project-link.disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            color: #718096;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 0;
+            background: #f7fafc;
+            text-align: center;
+        }
+
+        .contact-info {
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .contact-item {
+            margin: 1.5rem 0;
+        }
+
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .social-links a:hover {
+            background: #edf2f7;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .experience-content {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-content {
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: center;
+            }
+
+            .hero-photo {
+                margin-top: 2rem;
+            }
+        }
+
+        
+        
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">  My Portfolio</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+       <div class="container hero-content">
+        <!-- LEFT TEXT -->
+        <div class="hero-text">
+            <p class="intro">
+                Hello, my name is 
+                <span class="highlight-name">Ridwan Nur Rahman</span>
+            </p>
+
+            <p>UI/UX Designer | Mobile & Web Applications</p>
+            <p class="location"> Software Engineer from Telkom University</p>
+            <a href="#projects" class="cta-button">View My Work</a>
+        </div>
+
+        <!-- RIGHT PHOTO -->
+        <div class="hero-photo">
+            <img src="img/profile.jpg">
+        </div>
+    </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p>My name is Ridwan Nur Rahman, a Software Engineering graduate from Telkom University (GPA 3.37) with a strong interest in UI/UX design. I combine design thinking 
+                        with technical knowledge in HTML, CSS, Python, C#, Node.js, Flutter, and Oracle to create user-friendly and feasible digital solutions. My background in software 
+                        development helps me bridge the gap between design and implementation.</p>
+                <div class="skills">
+                    <span class="skill-tag">Figma</span>
+                    <span class="skill-tag">Design Thinking</span>
+                    <span class="skill-tag">Wireframing</span>
+                    <span class="skill-tag">Prototyping</span>
+                    <span class="skill-tag">Usability Testing</span>
+                    <span class="skill-tag">User Research</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2 class="section-title">Internship Experience</h2>
+            <div class="experience-timeline">
+                <!-- Current Internship -->
+                <div class="experience-item">
+                    <div class="experience-content">
+                        <div>
+                            <h3 class="experience-title">UI/UX Designer Mobile & Website</h3>
+                            <div class="experience-company">PT. Gunung Amal International Solution</div>
+                            <div class="experience-date">January 2025 – April 2025 | Kota Bandung</div>
+                            <div class="experience-description">
+                                <ul>
+                                    <li>Designed web & mobile UI using Figma for project management application</li>
+                                    <li>Created wireframes, user flows & interactive prototypes</li>
+                                    <li>Analyzed BRS documents to understand requirements</li>
+                                    <li>Iterated designs based on business requirements and feedback</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <!-- Previous Internship -->
+                <div class="experience-item">
+                    <div class="experience-content">
+                        <div>
+                            <h3 class="experience-title">UI/UX Designer</h3>
+                            <div class="experience-company">PT. Sigma Cipta Caraka (Telkomsigma)</div>
+                            <div class="experience-date">September 2024 – December 2024 | Kota Bandung</div>
+                            <div class="experience-description">
+                                <ul>
+                                    <li>Designed web-based Audit Trail Management System (ATMS)</li>
+                                    <li>Applied Design Thinking methodology to identify user needs</li>
+                                    <li>Created user personas, empathy maps, and user flows</li>
+                                    <li>Conducted usability testing using System Usability Scale (SUS)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <!-- Research Assistant -->
+                <div class="experience-item">
+                    <div class="experience-content">
+                        <div>
+                            <h3 class="experience-title">Research Assistant - No-Code Platform</h3>
+                            <div class="experience-company">Lab ISE - Telkom University</div>
+                            <div class="experience-date">July 2024 – September 2024 | Kota Bandung</div>
+                            <div class="experience-description">
+                                <ul>
+                                    <li>Designed customer service system using Google AppSheet</li>
+                                    <li>Defined application workflows, features, and data structures</li>
+                                    <li>Conducted functional testing and documentation</li>
+                                    <li>Explored alternative no-code platforms for research objectives</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-image"><img src="img/ATMS.png" ></div>
+                    <div class="project-content">
+                        <span class="project-category">Internship Project</span>
+                        <h3 class="project-title">Audit Trail Management System</h3>
+                        <p class="project-description">ATMS (Audit Trail Management System) is a web-based SDLC project management system designed to improve transparency and traceability in project execution. 
+                            The application integrates with Camunda BPM to manage structured workflows, monitor task progress, and record audit trail data for every activity. 
+                            ATMS helps teams collaborate more effectively while ensuring all project processes are documented, traceable, and aligned with organizational standards.
+                        </p>
+                        <a href="https://www.figma.com/design/rQtSaK5BP0aldOns5fHqYb/WorkPro?node-id=0-1&t=kot5jF0sSSkxBq8f-1"
+                            class="project-link"
+                            target="_blank" rel="noopener">
+                            🎨 View in Figma →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-image"><img src="img/Workpro.jpeg"></div>
+                    <div class="project-content">
+                        <span class="project-category">Internship Project</span>
+                        <h3 class="project-title">Project Management Application WorkPro</h3>
+                        <p class="project-description">WorkPro is a project management application designed to simplify how employees handle projects. 
+                            The app helps users monitor project progress, manage tasks, and collaborate more effectively throughout the project lifecycle.</p>
+                        <a href="https://www.figma.com/design/rQtSaK5BP0aldOns5fHqYb/WorkPro?node-id=0-1&t=kot5jF0sSSkxBq8f-1"
+                            class="project-link"
+                            target="_blank" rel="noopener">
+                            🎨 View in Figma →
+                        </a>
+                    </div>
+                </div>
+
+                
+
+                <!-- Project 4 - College Project -->
+                <div class="project-card">
+                    <div class="project-image"><img src="img/jabarulin.jpeg"></div>
+                    <div class="project-content">
+                        <span class="project-category">Academic Project</span>
+                        <h3 class="project-title">JabarUlin</h3>
+                        <p class="project-description">JabarUlin is a mobile tourism application focused on West Java, especially Bandung, designed to simplify how tourists find travel destinations. 
+                            The application supports two main user roles: tourists looking for curated and location-focused tourist spots, and tourism owners who can easily register and manage their destinations so they appear in the app quickly.
+                            The goal of JabarUlin is to centralize tourism information in West Java while empowering local tourism owners through a simple and accessible digital platform. </p>
+                        <a href="https://www.figma.com/design/tlmdtLBtXOH1OxuWnKS1wC/Jabar-Ulin--Copy-?node-id=16-483&t=JqO9RcsZEdNNz8S5-1"
+                            class="project-link"
+                            target="_blank" rel="noopener">
+                            🎨 View in Figma →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Let's Connect</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    📧 <a href="mailto:rahmannurridwan@gmail.com">rahmannurridwan@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    📱 <a href="tel:+6285794660052">+62 857-9466-0052</a>
+                </div>
+                <div class="contact-item">
+                    📍 Summerland Blok J9 No.7, Babakan, Setu, Tangerang Selatan
+                </div>
+            </div>
+            <div class="social-links">
+                 <a href="https://www.linkedin.com/in/ridwan-nur-rahman-153777309/"
+                     target="_blank" rel="noopener">LinkedIn</a>
+                
+               <a href="asset/cv/CV Ridwan Summerland.pdf" 
+                    target="_blank" rel="noopener">
+                    Download CV
+                    </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Ridwan Nur Rahman. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
